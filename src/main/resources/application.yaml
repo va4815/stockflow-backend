@@ -16,3 +16,14 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_SERVER_URL}/realms/${KC_REALM}
+
+jwt:
+  auth:
+    converter:
+      principle-attribute: preferred_username
+      resource-id: stockflow-resource-backend
