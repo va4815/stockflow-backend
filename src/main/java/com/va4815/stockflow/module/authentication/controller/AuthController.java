@@ -5,6 +5,7 @@ import com.va4815.stockflow.module.authentication.dto.request.RefreshTokenReques
 import com.va4815.stockflow.module.authentication.dto.request.RegisterRequest;
 import com.va4815.stockflow.module.authentication.dto.response.AuthTokenResponse;
 import com.va4815.stockflow.module.authentication.dto.response.RegisterResponse;
+import com.va4815.stockflow.module.authentication.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
 
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
@@ -22,13 +28,13 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthTokenResponse login(@Valid @RequestBody LoginRequest request) {
-        // TODO: implement user login API
-        return new AuthTokenResponse();
+        return authService.login(request);
     }
 
     @PostMapping("/refresh")
     public AuthTokenResponse refresh(@Valid @RequestBody RefreshTokenRequest request) {
         // TODO: implement user refresh token API
+        return new AuthTokenResponse();
     }
 
     @PostMapping("/logout")
