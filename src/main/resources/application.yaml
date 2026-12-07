@@ -5,6 +5,12 @@ spring:
     name: stockflow-backend
   config:
     import: optional:file:.env[.properties]
+  mvc:
+    apiversion:
+      use:
+        path-segment: 1
+      supported:
+        - 1.0
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
