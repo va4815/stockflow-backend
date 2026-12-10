@@ -4,10 +4,11 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatusCode;
 
+import java.time.Instant;
 import java.util.UUID;
 
-@JsonPropertyOrder({"code", "message", "status", "traceId"})
-public record ErrorResponse(String code, String message, int status, String traceId) {
+@JsonPropertyOrder({"traceId", "code", "status", "message", "timestamp"})
+public record ErrorResponse(String traceId, String code, int status, String message, Instant timestamp) {
 
     private static final String TRACE_ID_MDC_KEY = "traceId";
 
@@ -20,7 +21,7 @@ public record ErrorResponse(String code, String message, int status, String trac
     }
 
     public static ErrorResponse of(ErrorCode code, String message, HttpStatusCode status) {
-        return new ErrorResponse(code.name(), message, status.value(), currentTraceId());
+        return new ErrorResponse(currentTraceId(), code.name(), status.value(), message, Instant.now());
     }
 
 
