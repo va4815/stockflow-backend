@@ -23,8 +23,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(BaseGlobalException.class)
     public ResponseEntity<ErrorResponse> handleBaseException(BaseGlobalException ex, HttpServletRequest request) {
         ErrorResponse error = ErrorResponse.of(ex.getErrorCode(), ex.getMessage());
-        log.debug("[traceId={}] Base global exception {} on {} {}: {}",
-                error.traceId(), error.code(), request.getMethod(), request.getRequestURI(), ex.getMessage());
+        log.info("Base global exception {} on {} {}: {}",
+                error.code(), request.getMethod(), request.getRequestURI(), ex.getMessage());
         return respond(error);
     }
 
@@ -38,14 +38,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             ErrorCode code = ErrorCode.fromStatus(status);
             String message = annotated.reason().isBlank() ? code.getDefaultMessage() : annotated.reason();
             ErrorResponse error = ErrorResponse.of(code, message, status);
-            log.debug("[traceId={}] @ResponseStatus({}) exception on {} {}",
-                    error.traceId(), status, request.getMethod(), request.getRequestURI(), ex);
+            log.info("@ResponseStatus({}) exception on {} {}",
+                    status, request.getMethod(), request.getRequestURI(), ex);
             return respond(error);
         }
 
         ErrorResponse error = ErrorResponse.of(ErrorCode.INTERNAL_ERROR);
-        log.error("[traceId={}] Unhandled exception on {} {}",
-                error.traceId(), request.getMethod(), request.getRequestURI(), ex);
+        log.error("Unhandled exception on {} {}",
+                request.getMethod(), request.getRequestURI(), ex);
         return respond(error);
     }
 
@@ -53,16 +53,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
         ErrorResponse error = ErrorResponse.of(ErrorCode.FORBIDDEN);
-        log.debug("[traceId={}] Access denied on {} {}: {}",
-                error.traceId(), request.getMethod(), request.getRequestURI(), ex.getMessage());
+        log.warn("Access denied on {} {}: {}",
+                request.getMethod(), request.getRequestURI(), ex.getMessage());
         return respond(error);
     }
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex, HttpServletRequest request) {
         ErrorResponse error = ErrorResponse.of(ErrorCode.UNAUTHORIZED);
-        log.debug("[traceId={}] Authentication failure on {} {}: {}",
-                error.traceId(), request.getMethod(), request.getRequestURI(), ex.getMessage());
+        log.warn("Authentication failure on {} {}: {}",
+                request.getMethod(), request.getRequestURI(), ex.getMessage());
         return respond(error);
     }
 
