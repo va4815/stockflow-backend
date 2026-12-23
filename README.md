@@ -41,8 +41,17 @@ flowchart TD
 - **Independent migrations:** Each schema has its own Flyway migration history, so a module can be extracted together with its data.
 - **Authentication and authorisation:** Keycloak verifies credentials and issues tokens. The backend acts as an OAuth 2.0 resource server and manages roles and permissions in its own database.
 
-
 ## Implementation Status
+
+| Area | Status | Available today |
+|:---|:---|:---|
+| **Foundation** | Done | Per-schema Flyway migrations, global exception handling, trace IDs, API versioning |
+| **Authentication** | In progress | Database schema, entities, repositories and user registration |
+| **Product** | Planned | - |
+| **Inventory** | Planned | - |
+| **Order** | Planned | - |
+
+For current tasks and upcoming work, see the [StockFlow Trello board](https://trello.com/b/AVsN5wMG/stockflow).
 
 
 ## Engineering Highlights
