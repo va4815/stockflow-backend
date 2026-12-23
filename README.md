@@ -8,6 +8,39 @@ The project is under active development. See [Implementation Status](#implementa
 
 ## Architecture
 
+The diagram shows the target design. See [Implementation Status](#implementation-status) for what is built so far.
+
+```mermaid
+flowchart TD
+    Client["Client (Web / POS / Admin)"] --> Gateway
+    Gateway[API Gateway] --> Backend
+    
+    subgraph Backend[StockFlow Backend]
+        Auth[Authentication Module]
+        Product[Product Module]
+        Inventory[Inventory Module]
+        Order[Order Module]
+    end
+    
+    subgraph Database["Stockflow Database"]
+        AuthSchema[Authentication Schema]
+        ProductSchema[Product Schema]
+        InventorySchema[Inventory Schema]
+        OrderSchema[Order Schema]
+    end
+
+    Auth -->|Authenticate users| Keycloak[Keycloak]
+    Auth --> AuthSchema
+    Product --> ProductSchema
+    Inventory --> InventorySchema
+    Order --> OrderSchema
+
+```
+
+- **Module boundaries:** Each module owns its business logic and database schema. Modules communicate through interfaces and do not access each other's schemas.
+- **Independent migrations:** Each schema has its own Flyway migration history, so a module can be extracted together with its data.
+- **Authentication and authorisation:** Keycloak verifies credentials and issues tokens. The backend acts as an OAuth 2.0 resource server and manages roles and permissions in its own database.
+
 
 ## Implementation Status
 
