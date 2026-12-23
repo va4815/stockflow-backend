@@ -43,7 +43,7 @@ flowchart TD
 
 ## Implementation Status
 
-| Area | Status | Available today |
+| Area | Status | Scope |
 |:---|:---|:---|
 | **Foundation** | Done | Per-schema Flyway migrations, global exception handling, trace IDs, API versioning |
 | **Authentication** | In progress | Database schema, entities, repositories and user registration |
@@ -55,6 +55,12 @@ For current tasks and upcoming work, see the [StockFlow Trello board](https://tr
 
 
 ## Engineering Highlights
+
+### Independent database migrations per module
+
+A single migration history would tie all modules together and make them harder to separate later. Each module has its own migration folder, PostgreSQL schema and Flyway history table, so its database changes can move with it if it is extracted into a microservice.
+
+Code: [`FlywayConfiguration`](src/main/java/com/va4815/stockflow/config/FlywayConfiguration.java)
 
 
 ## Technology Stack
