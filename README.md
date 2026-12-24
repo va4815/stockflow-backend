@@ -65,6 +65,22 @@ Code: [`FlywayConfiguration`](src/main/java/com/va4815/stockflow/config/FlywayCo
 
 ## Technology Stack
 
+| Category | Technology | Purpose |
+|:---|:---|:---|
+| Language | Java 21 | Main programming language |
+| Framework | Spring Boot 4.1, Spring MVC | REST APIs and application configuration |
+| Security | Spring Security | Endpoint protection and access control |
+| Identity provider | Keycloak 26 | User authentication and token issuing (integration in progress) |
+| Database | PostgreSQL 18 | Data storage, with one schema per module |
+| Data access | Spring Data JPA, Hibernate | Entity mapping and repositories |
+| Migrations | Flyway | Versioned database changes for each module |
+| Testing | JUnit, Mockito, Testcontainers | Unit tests, and integration tests against a real PostgreSQL database |
+| Monitoring | Spring Boot Actuator | Application health checks |
+| Build | Maven | Dependency management and builds |
+| Local environment | Docker Compose | Runs PostgreSQL and Keycloak locally |
+
+The reasons for the main choices are recorded in the [architecture decision records](https://github.com/va4815/stockflow-docs/blob/main/architecture/decisions/ADR-overview.md).
+
 
 ## Project Structure
 
