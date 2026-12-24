@@ -84,6 +84,28 @@ The reasons for the main choices are recorded in the [architecture decision reco
 
 ## Project Structure
 
+The code is organised by business module first, then by technical layer. Each module keeps its own controllers, services, repositories and entities together.
+
+```text
+src
+├── main
+│   ├── java/com/va4815/stockflow
+│   │   ├── config                  # Security, Flyway and request tracing
+│   │   ├── exception               # Shared error handling and error codes
+│   │   └── module
+│   │       └── authentication      # Users, roles and permissions
+│   │           ├── controller      # REST endpoints
+│   │           ├── service         # Business logic
+│   │           ├── repository      # Data access
+│   │           └── entity          # JPA entities
+│   └── resources
+│       ├── application.yaml        # Application configuration
+│       └── db/migration
+│           └── schema_authentication   # Flyway scripts for this module
+└── test                            # Tests, following the same package structure
+```
+
+The product, inventory and order modules will follow the same structure, each with its own package and migration folder.
 
 ## Getting Started
 
