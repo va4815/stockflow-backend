@@ -109,6 +109,43 @@ The product, inventory and order modules will follow the same structure, each wi
 
 ## Getting Started
 
+### `Local Development`
+
+### Prerequisites
+
+- Java 21
+- Maven
+- Docker with Docker Compose
+
+### Start PostgreSQL and Keycloak
+
+The Docker setup is in the [`stockflow-resources`](https://github.com/va4815/stockflow-resources) repository.
+
+```bash
+git clone https://github.com/va4815/stockflow-resources.git
+cd stockflow-resources/docker
+cp .env.example .env.local    # set your own password
+./start.sh local
+```
+
+| Service | Address |
+|:---|:---|
+| PostgreSQL | `localhost:5432` |
+| Keycloak | http://localhost:8081 |
+
+### Run the backend
+
+In a separate folder:
+
+```bash
+git clone https://github.com/va4815/stockflow-backend.git
+cd stockflow-backend
+cp .env.example .env          # use the same database credentials as step 1
+mvn spring-boot:run
+```
+
+Flyway creates the database schemas and tables on startup. To check that the application is running, open http://localhost:8080/actuator/health.
+
 
 ## Testing
 
