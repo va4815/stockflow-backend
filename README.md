@@ -90,8 +90,7 @@ Code: [`FlywayConfiguration`](src/main/java/com/va4815/stockflow/config/FlywayCo
 | Build | Maven | Dependency management and builds |
 | Local environment | Docker Compose | Runs PostgreSQL and Keycloak locally |
 
-The reasons for the main choices are recorded in the [architecture decision records](https://github.com/va4815/stockflow-docs/blob/main/architecture/decisions/ADR-overview.md).
-
+Some of these choices are explained in the architecture decision records [architecture decision records](https://github.com/va4815/stockflow-docs/blob/main/architecture/decisions/ADR-overview.md).
 
 ## Project Structure
 
@@ -180,6 +179,10 @@ Docker must be running, and PostgreSQL must be started as described in [Getting 
 mvn test
 ```
 
+## Author and Copyright
 
-## Author and License
+Created by **Vincent** ([va4815](https://github.com/va4815)), a software engineer focused on Java backend development.
 
+Copyright © 2026 Vincent. All rights reserved.
+
+This repository is public for portfolio and evaluation purposes. You are welcome to read the code and run it locally to evaluate it. For any other use, please ask for permission.
