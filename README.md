@@ -6,6 +6,17 @@ StockFlow is an order and inventory management system that helps small merchants
 
 The project is under active development. See [Implementation Status](#implementation-status) for what is available today, and the [StockFlow documentation](https://github.com/va4815/stockflow-docs) for the business requirements, architecture and design decisions.
 
+## Related Repositories
+
+StockFlow is split into separate repositories for code, documentation and support resources.
+
+| Repository | Description |
+|:---|:---|
+| stockflow-backend (this repository) | Core backend application |
+| [stockflow-docs](https://github.com/va4815/stockflow-docs) | Functional specifications, system architecture, database design and architecture decision records |
+| [stockflow-resources](https://github.com/va4815/stockflow-resources) | Scripts and configuration files for development and deployment |
+
+
 ## Architecture
 
 The diagram shows the target design. See [Implementation Status](#implementation-status) for what is built so far.
@@ -168,8 +179,6 @@ Docker must be running, and PostgreSQL must be started as described in [Getting 
 ```bash
 mvn test
 ```
-
-## Related Repositories
 
 
 ## Author and License
