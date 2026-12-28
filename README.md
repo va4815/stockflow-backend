@@ -149,6 +149,25 @@ Flyway creates the database schemas and tables on startup. To check that the app
 
 ## Testing
 
+I follow Test-Driven Development (TDD) and define the expected behaviours for each test cases first, then write the implementation.
+
+| Layer | Approach | Tools |
+|:---|:---|:---|
+| Controller | Test HTTP requests and responses without starting the full application | `@WebMvcTest`, MockMvc |
+| Service | Test business logic with mocked dependencies | JUnit, Mockito |
+| Repository | Test queries against a real PostgreSQL database | `@DataJpaTest`, Testcontainers |
+
+Repository tests use a temporary PostgreSQL container instead of an in-memory database, so they run against the same database technology as the application.
+
+The test structure is in place for the authentication module, and test cases are being added with each feature.
+
+### Run the tests
+
+Docker must be running, and PostgreSQL must be started as described in [Getting Started](#getting-started).
+
+```bash
+mvn test
+```
 
 ## Related Repositories
 
