@@ -1,5 +1,6 @@
 package com.va4815.stockflow.module.authentication.controller;
 
+import com.va4815.stockflow.exception.base.BaseGlobalException;
 import com.va4815.stockflow.module.authentication.dto.request.UserRegistrationRequestDTO;
 import com.va4815.stockflow.module.authentication.dto.response.UserResponseDTO;
 import com.va4815.stockflow.module.authentication.service.AuthService;
@@ -71,8 +72,20 @@ public class AuthControllerTest {
     }
 
     @Test
-    void register_shouldReturnBadRequest_whenEmailFormatInvalid() {
+    void register_shouldReturnBadRequest_whenEmailFormatInvalid() throws Exception {
+        UserRegistrationRequestDTO requestDTO = new UserRegistrationRequestDTO();
+        requestDTO.setUsername("myuser");
+        requestDTO.setEmail("invalidemailformat");
 
+        mockMvc.perform(post(BASE_URL + "/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(requestDTO)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("email: must be a well-formed email address"));
+
+        verifyNoInteractions(authService);
     }
 
     @Test

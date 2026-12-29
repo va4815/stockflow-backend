@@ -1,9 +1,16 @@
 package com.va4815.stockflow.module.authentication.dto.request;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
 import java.util.Objects;
 
 public class UserRegistrationRequestDTO {
+    @NotBlank
     private String username;
+
+    @NotBlank
+    @Email
     private String email;
 
     public String getUsername() {
