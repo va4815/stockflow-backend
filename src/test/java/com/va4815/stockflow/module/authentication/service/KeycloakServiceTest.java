@@ -1,25 +1,90 @@
 package com.va4815.stockflow.module.authentication.service;
 
 import com.va4815.stockflow.module.authentication.dto.response.KcUserResponseDTO;
+import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.keycloak.admin.client.Keycloak;
+import org.keycloak.admin.client.resource.RealmResource;
+import org.keycloak.admin.client.resource.UsersResource;
+import org.keycloak.representations.idm.CredentialRepresentation;
+import org.keycloak.representations.idm.UserRepresentation;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.net.URI;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class KeycloakServiceTest {
+    private static final String REALM = "stockflow";
+
+    @Mock
+    private Keycloak keycloakClient;
+
+    @Mock
+    private RealmResource realmResource;
+
+    @Mock
+    private UsersResource usersResource;
 
     @InjectMocks
     private KeycloakService keycloakService;
 
-    private KcUserResponseDTO createKeycloakUser(String username, String email) {
-        // TODO: create keycloak user
+    private KcUserResponseDTO createKeycloakUser(String kcUserId, String username, String email) {
+        KcUserResponseDTO user = new KcUserResponseDTO();
+        user.setKcUserId(kcUserId);
+        user.setUsername(username);
+        user.setEmail(email);
+        user.setEnabled(true);
+        user.setEmailVerified(false);
 
-        return new KcUserResponseDTO();
+        return user;
     }
 
     @Test
     void createKeycloakUser_shouldReturnCreated_whenRequestIsValid() {
+        String kcUserId = "3f0c1a42-6a0e-4b58-9a43-0d6a3f5b1c23";
+        String username = "Tester";
+        String email = "tester@example.com";
+        String password = "testpassword";
+
+        URI location = URI.create("http://localhost/admin/realms/" + REALM + "/users/" + kcUserId);
+
+        KcUserResponseDTO savedUser = createKeycloakUser(kcUserId, username, email);
+
+        when(keycloakClient.realm(REALM)).thenReturn(realmResource);
+        when(realmResource.users()).thenReturn(usersResource);
+        when(usersResource.create(any(UserRepresentation.class))).thenReturn(Response.created(location).build());
+
+        KcUserResponseDTO result = keycloakService.createKeycloakUser(username, email);
+
+        assertEquals(savedUser.getKcUserId(), result.getKcUserId());
+        assertEquals(savedUser.getUsername(), result.getUsername());
+        assertEquals(savedUser.getEmail(), result.getEmail());
+        assertEquals(savedUser.isEnabled(), result.isEnabled());
+        assertEquals(savedUser.isEmailVerified(), result.isEmailVerified());
+
+        // keycloak
+        ArgumentCaptor<UserRepresentation> captor = ArgumentCaptor.forClass(UserRepresentation.class);
+        verify(usersResource).create(captor.capture());
+        UserRepresentation sent = captor.getValue();
+        assertEquals(username, sent.getUsername());
+        assertEquals(email, sent.getEmail());
+        assertTrue(sent.isEnabled());
+        assertFalse(sent.isEmailVerified());
+
+        assertEquals(1, sent.getCredentials().size());
+        CredentialRepresentation credential = sent.getCredentials().get(0);
+        assertEquals(CredentialRepresentation.PASSWORD, credential.getType());
+        assertEquals(password, credential.getValue());
+        assertFalse(credential.isTemporary());
 
     }
 

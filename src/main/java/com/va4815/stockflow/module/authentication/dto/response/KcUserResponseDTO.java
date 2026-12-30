@@ -53,7 +53,7 @@ public class KcUserResponseDTO {
         this.lastName = lastName;
     }
 
-    public Boolean getEnabled() {
+    public Boolean isEnabled() {
         return enabled;
     }
 
@@ -61,7 +61,7 @@ public class KcUserResponseDTO {
         this.enabled = enabled;
     }
 
-    public Boolean getEmailVerified() {
+    public Boolean isEmailVerified() {
         return emailVerified;
     }
 
