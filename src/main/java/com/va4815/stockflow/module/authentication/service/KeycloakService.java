@@ -62,6 +62,7 @@ public class KeycloakService {
                     return new KcUserResponseDTO(kcUserId, username, email, true, false);
                 }
                 case 400 -> {
+                    logger.error("Registration details do not fit the identity provider requirements");
                     throw new KeycloakException(ErrorCode.BAD_REQUEST, "Registration details do not fit the identity provider requirements");
                 }
                 case 409 -> {

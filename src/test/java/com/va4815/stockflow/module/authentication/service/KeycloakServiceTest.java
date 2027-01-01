@@ -29,6 +29,9 @@ public class KeycloakServiceTest {
     private static final String REALM = "stockflow";
     private static final String STOCKFLOW_USER_DEFAULT_PASSWORD = "defaultPassword";
 
+    private String username;
+    private String email;
+
     @Mock
     private Keycloak keycloakClient;
 
@@ -43,6 +46,9 @@ public class KeycloakServiceTest {
 
     @BeforeEach
     void setup() {
+        username = "Tester";
+        email = "tester@example.com";
+
         keycloakService = new KeycloakService(keycloakClient, REALM, STOCKFLOW_USER_DEFAULT_PASSWORD);
     }
 
@@ -60,8 +66,6 @@ public class KeycloakServiceTest {
     @Test
     void createKeycloakUser_shouldReturnCreated_whenRequestIsValid() {
         String kcUserId = "3f0c1a42-6a0e-4b58-9a43-0d6a3f5b1c23";
-        String username = "Tester";
-        String email = "tester@example.com";
 
         URI location = URI.create("http://localhost/admin/realms/" + REALM + "/users/" + kcUserId);
 
@@ -98,8 +102,6 @@ public class KeycloakServiceTest {
 
     @Test
     void createKeycloakUser_shouldReturnConflict_whenUsernameAlreadyExists() {
-        String username = "Tester";
-        String email = "tester@example.com";
 
         when(keycloakClient.realm(REALM)).thenReturn(realmResource);
         when(realmResource.users()).thenReturn(usersResource);
@@ -119,8 +121,6 @@ public class KeycloakServiceTest {
 
     @Test
     void createKeycloakUser_shouldReturnConflict_whenEmailAlreadyExists() {
-        String username = "Tester";
-        String email = "tester@example.com";
 
         when(keycloakClient.realm(REALM)).thenReturn(realmResource);
         when(realmResource.users()).thenReturn(usersResource);
@@ -139,6 +139,20 @@ public class KeycloakServiceTest {
 
     @Test
     void createKeycloakUser_shouldReturnBadRequest_whenCannotSatisfyIdentityProviderRequirements() {
+
+        when(keycloakClient.realm(REALM)).thenReturn(realmResource);
+        when(realmResource.users()).thenReturn(usersResource);
+        when(usersResource.create(any(UserRepresentation.class)))
+                .thenReturn(Response.status(Response.Status.BAD_REQUEST).build());
+
+        KeycloakException exception = assertThrows(
+                KeycloakException.class,
+                () -> keycloakService.createKeycloakUser(username, email)
+        );
+
+        assertEquals(ErrorCode.BAD_REQUEST, exception.getErrorCode());
+        assertEquals("Registration details do not fit the identity provider requirements", exception.getMessage());
+        verify(usersResource).create(any(UserRepresentation.class));
 
     }
 
