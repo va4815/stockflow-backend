@@ -1,5 +1,7 @@
 package com.va4815.stockflow.module.authentication.service;
 
+import com.va4815.stockflow.exception.KeycloakException;
+import com.va4815.stockflow.exception.base.ErrorCode;
 import com.va4815.stockflow.module.authentication.dto.response.KcUserResponseDTO;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
@@ -96,6 +98,22 @@ public class KeycloakServiceTest {
 
     @Test
     void createKeycloakUser_shouldReturnConflict_whenUsernameAlreadyExists() {
+        String username = "Tester";
+        String email = "tester@example.com";
+
+        when(keycloakClient.realm(REALM)).thenReturn(realmResource);
+        when(realmResource.users()).thenReturn(usersResource);
+        when(usersResource.create(any(UserRepresentation.class)))
+                .thenReturn(Response.status(Response.Status.CONFLICT).build());
+
+        KeycloakException exception = assertThrows(
+                KeycloakException.class,
+                () -> keycloakService.createKeycloakUser(username, email)
+        );
+
+        assertEquals(ErrorCode.CONFLICT, exception.getErrorCode());
+        assertEquals("The username or email already exists", exception.getMessage());
+        verify(usersResource).create(any(UserRepresentation.class));
 
     }
 
