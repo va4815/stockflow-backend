@@ -13,6 +13,23 @@ public class KcUserResponseDTO {
     private Boolean emailVerified;
     private List<String> requiredActions = new ArrayList<>();
 
+    public KcUserResponseDTO(
+            String kcUserId,
+            String username,
+            String email,
+            Boolean enabled,
+            Boolean emailVerified
+    ) {
+        this.kcUserId = kcUserId;
+        this.username = username;
+        this.email = email;
+        this.enabled = enabled;
+        this.emailVerified = emailVerified;
+    }
+
+    public KcUserResponseDTO() {
+    }
+
     public String getKcUserId() {
         return kcUserId;
     }

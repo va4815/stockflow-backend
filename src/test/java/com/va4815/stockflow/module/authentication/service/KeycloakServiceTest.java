@@ -2,6 +2,7 @@ package com.va4815.stockflow.module.authentication.service;
 
 import com.va4815.stockflow.module.authentication.dto.response.KcUserResponseDTO;
 import jakarta.ws.rs.core.Response;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.keycloak.admin.client.Keycloak;
@@ -24,6 +25,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class KeycloakServiceTest {
     private static final String REALM = "stockflow";
+    private static final String STOCKFLOW_USER_DEFAULT_PASSWORD = "defaultPassword";
 
     @Mock
     private Keycloak keycloakClient;
@@ -36,6 +38,11 @@ public class KeycloakServiceTest {
 
     @InjectMocks
     private KeycloakService keycloakService;
+
+    @BeforeEach
+    void setup() {
+        keycloakService = new KeycloakService(keycloakClient, REALM, STOCKFLOW_USER_DEFAULT_PASSWORD);
+    }
 
     private KcUserResponseDTO createKeycloakUser(String kcUserId, String username, String email) {
         KcUserResponseDTO user = new KcUserResponseDTO();
@@ -53,7 +60,6 @@ public class KeycloakServiceTest {
         String kcUserId = "3f0c1a42-6a0e-4b58-9a43-0d6a3f5b1c23";
         String username = "Tester";
         String email = "tester@example.com";
-        String password = "testpassword";
 
         URI location = URI.create("http://localhost/admin/realms/" + REALM + "/users/" + kcUserId);
 
@@ -83,7 +89,7 @@ public class KeycloakServiceTest {
         assertEquals(1, sent.getCredentials().size());
         CredentialRepresentation credential = sent.getCredentials().get(0);
         assertEquals(CredentialRepresentation.PASSWORD, credential.getType());
-        assertEquals(password, credential.getValue());
+        assertEquals(STOCKFLOW_USER_DEFAULT_PASSWORD, credential.getValue());
         assertFalse(credential.isTemporary());
 
     }

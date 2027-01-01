@@ -3,6 +3,7 @@
 .DS_Store
 .env
 .env.dev
+.env.local
 
 ### Java ###
 # Compiled class file
