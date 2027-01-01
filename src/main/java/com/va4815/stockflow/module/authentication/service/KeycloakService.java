@@ -29,7 +29,7 @@ public class KeycloakService {
     public KeycloakService(
             Keycloak keycloakClient,
             @Value("${KC_REALM}") String realm,
-            @Value("STOCKFLOW_USER_DEFAULT_PASSWORD") String stockflowUserDefaultPwd
+            @Value("${STOCKFLOW_USER_DEFAULT_PASSWORD}") String stockflowUserDefaultPwd
     ) {
         this.keycloakClient = keycloakClient;
         this.kcRealm = realm;
@@ -67,6 +67,10 @@ public class KeycloakService {
                 }
                 case 409 -> {
                     throw new KeycloakException(ErrorCode.CONFLICT, "The username or email already exists");
+                }
+                case 503 -> {
+                    logger.error("Keycloak responded with 503 while creating a user");
+                    throw new KeycloakException(ErrorCode.SERVICE_UNAVAILABLE, "The Identity Provider is temporarily unavailable");
                 }
                 default -> {
                     logger.error("Keycloak user creation failed, status: {}", response.getStatus());
