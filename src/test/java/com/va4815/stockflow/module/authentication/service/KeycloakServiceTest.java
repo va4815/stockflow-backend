@@ -20,6 +20,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.net.ConnectException;
+import java.net.SocketTimeoutException;
 import java.net.URI;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -195,6 +196,18 @@ public class KeycloakServiceTest {
 
     @Test
     void createKeycloakUser_shouldReturnServiceUnavailable_whenIdentityProviderIsCreatingUser() {
+        when(keycloakClient.realm(REALM)).thenReturn(realmResource);
+        when(realmResource.users()).thenReturn(usersResource);
+        when(usersResource.create(any(UserRepresentation.class)))
+                .thenThrow(new ProcessingException(new SocketTimeoutException("time out")));
+
+        KeycloakException exception = assertThrows(
+                KeycloakException.class,
+                () -> keycloakService.createKeycloakUser(username, email)
+        );
+
+        assertEquals(ErrorCode.SERVICE_UNAVAILABLE, exception.getErrorCode());
+        assertEquals("The Identity Provider is temporarily unavailable", exception.getMessage());
 
     }
 
